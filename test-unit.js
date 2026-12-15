@@ -1,0 +1,27 @@
+const D=require("./site/data.js"),H=require("./site/helpers.js");
+let pass=0,fail=0;
+function ok(name,cond){if(cond){pass++;}else{fail++;console.log("FAIL:",name);}}
+ok("84 bundles",D.BUNDLES.length===84);
+for(const n of["MTN","Airtel","Glo","T2"])ok(n+" present",D.BUNDLES.some(b=>b.network===n));
+ok("all positive",D.BUNDLES.every(b=>b.price>0&&b.sizeGB>0&&b.days>0));
+ok("all sourced+dated",D.BUNDLES.every(b=>b.source.startsWith("https://")&&b.verified==="15 Dec 2026"));
+ok("perGB maths",Math.abs(H.perGB({price:1000,sizeGB:4.5})-222.22)<0.1);
+ok("fmtSize MB",H.fmtSize(0.5)==="500MB");
+ok("fmtSize GB",H.fmtSize(4.5)==="4.5GB");
+ok("category",H.category(1)==="Daily"&&H.category(7)==="Weekly"&&H.category(30)==="Monthly");
+ok("filter network",H.filterBundles(D.BUNDLES,{network:"Glo"}).every(b=>b.network==="Glo"));
+ok("filter monthly",H.filterBundles(D.BUNDLES,{category:"Monthly"}).every(b=>b.days>7));
+const budget=H.bestWithinBudget(D.BUNDLES,2000);
+ok("budget respects cap",budget.every(b=>b.price<=2000));
+ok("budget top is most data",budget[0].sizeGB>=budget[1].sizeGB);
+ok("budget network filter",H.bestWithinBudget(D.BUNDLES,5000,"MTN").every(b=>b.network==="MTN"));
+const need=H.needFinder(D.BUNDLES,5,30);
+ok("need finder covers",need.every(b=>b.sizeGB>=5&&b.days>=30));
+ok("need cheapest first",need[0].price<=need[1].price);
+const best=H.bestValueIds(D.BUNDLES);
+ok("best daily MTN 4.5GB",best.Daily.network==="MTN"&&best.Daily.sizeGB===4.5);
+ok("best monthly 200/GB",Math.round(H.perGB(best.Monthly))===200);
+ok("sort value ascending",(()=>{const s=H.sortBundles(D.BUNDLES,"value");return H.perGB(s[0])<=H.perGB(s[1]);})());
+ok("T2 cheapest monthly 2GB 1000",D.BUNDLES.some(b=>b.network==="T2"&&b.sizeGB===2&&b.price===1000&&b.days===30));
+console.log(`\n${pass}/${pass+fail} unit tests passed`);
+process.exit(fail?1:0);
