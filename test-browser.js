@@ -38,6 +38,31 @@ let pass=0,fail=0;function ok(n,c){if(c){pass++;console.log("PASS —",n);}else{
  ok("budget 500 respected",b500.length>0);
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1);
  ok("no horizontal overflow mobile",overflow);
+ // Icon system: SVG everywhere, zero emoji in rendered UI
+ const iconCount=await page.$$eval("svg.ic",e=>e.length);
+ ok("svg icons rendered ("+iconCount+")",iconCount>=100);
+ const emojiFound=await page.evaluate(()=>{
+  const pat=/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F]/u;
+  const texts=[document.body.innerText];
+  document.querySelectorAll("input[placeholder]").forEach(i=>texts.push(i.placeholder));
+  return texts.filter(t=>pat.test(t));
+ });
+ ok("zero emoji in rendered UI",emojiFound.length===0);
+ if(emojiFound.length)console.log("EMOJI FOUND:",emojiFound);
+ const tiles=await page.$$eval("#netChips .net-tile",e=>e.map(x=>x.textContent));
+ ok("network initial tiles",tiles.join(",")==="M,A,G,T");
+ const badgeIcon=await page.$$eval(".badge svg.ic",e=>e.length);
+ const badgeTotal=await page.$$eval(".badge",e=>e.length);
+ ok("every best-value badge has star icon",badgeTotal>0&&badgeIcon===badgeTotal);
+ // Empty state with icon
+ await page.evaluate(()=>{const i=document.getElementById("maxPrice");i.value="10";i.dispatchEvent(new Event("input",{bubbles:true}));});
+ await new Promise(r=>setTimeout(r,300));
+ const emptyIcon=await page.$$eval("#cards .empty svg.ic",e=>e.length);
+ ok("empty state icon",emptyIcon===1);
+ await page.evaluate(()=>{const i=document.getElementById("maxPrice");i.value="";i.dispatchEvent(new Event("input",{bubbles:true}));});
+ await new Promise(r=>setTimeout(r,300));
+ await page.evaluate(()=>{document.querySelectorAll("#netChips .chip")[0].click();window.scrollTo(0,0);});
+ await new Promise(r=>setTimeout(r,400));
  await page.screenshot({path:path.join(__dirname,"test-screenshot-home.png"),fullPage:false});
  await page.setViewport({width:1280,height:800});
  await new Promise(r=>setTimeout(r,400));

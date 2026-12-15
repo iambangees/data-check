@@ -1,4 +1,4 @@
-const D=require("./site/data.js"),H=require("./site/helpers.js");
+const D=require("./site/data.js"),H=require("./site/helpers.js"),I=require("./site/icons.js");
 let pass=0,fail=0;
 function ok(name,cond){if(cond){pass++;}else{fail++;console.log("FAIL:",name);}}
 ok("84 bundles",D.BUNDLES.length===84);
@@ -23,5 +23,12 @@ ok("best daily MTN 4.5GB",best.Daily.network==="MTN"&&best.Daily.sizeGB===4.5);
 ok("best monthly 200/GB",Math.round(H.perGB(best.Monthly))===200);
 ok("sort value ascending",(()=>{const s=H.sortBundles(D.BUNDLES,"value");return H.perGB(s[0])<=H.perGB(s[1]);})());
 ok("T2 cheapest monthly 2GB 1000",D.BUNDLES.some(b=>b.network==="T2"&&b.sizeGB===2&&b.price===1000&&b.days===30));
+// Icon registry: complete, consistent system, zero emoji
+const EMOJI=/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F]/u;
+const needed=["signalCheck","signal","wallet","target","layers","bell","star","gauge","clock","calendar","shieldCheck","note","database","tag","sort","copy","check","phone","hash","external","arrowRight","sun","calendarRange","grid","inbox","user","sparkles","telegram"];
+ok("icon registry covers UI ("+needed.length+")",needed.every(n=>typeof I.ICONS[n]==="string"&&I.ICONS[n].length>10));
+ok("no emoji in icon markup",Object.values(I.ICONS).every(s=>!EMOJI.test(s)));
+ok("icon() renders svg system",(()=>{const s=I.icon("wallet",21);return s.includes("<svg")&&s.includes('width="21"')&&s.includes('stroke-width="1.8"')&&s.includes('viewBox="0 0 24 24"');})());
+ok("icon() unknown is empty",I.icon("nope")==="");
 console.log(`\n${pass}/${pass+fail} unit tests passed`);
 process.exit(fail?1:0);
