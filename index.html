@@ -6,57 +6,125 @@
 <meta name="theme-color" content="#0b3d2e">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#071f18;color:#eafff3}
-header{padding:22px 16px 10px;max-width:880px;margin:auto}
-h1{margin:0;font-size:clamp(28px,6vw,44px)}h1 span{color:#2ee66b}
-.sub{opacity:.85;margin:6px 0}.honest{background:#0e3527;border:1px solid #1d6b4a;border-radius:12px;padding:10px 12px;font-size:14px}
-main{max-width:880px;margin:auto;padding:12px 16px 40px}
-.panel{background:#0c2a20;border:1px solid #175c40;border-radius:16px;padding:14px;margin:12px 0}
-label{font-size:13px;opacity:.85;display:block;margin-bottom:4px}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1d6b4a;background:#071f18;color:#fff;font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.chip{padding:9px 14px;border-radius:999px;border:1px solid #1d6b4a;background:transparent;color:#eafff3;cursor:pointer;min-height:40px}
-.chip.on{background:#2ee66b;color:#06281a;font-weight:700}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.card{background:#0c2a20;border:1px solid #175c40;border-radius:16px;padding:14px;position:relative}
-.net{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:13px}
-.size{font-size:30px;font-weight:800;margin:8px 0 0}.price{font-size:20px;color:#2ee66b;font-weight:700}
-.meta{opacity:.85;font-size:14px}.badge{position:absolute;top:12px;right:12px;background:#ffd23f;color:#111;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:800}
-button.act{margin-top:10px;padding:10px 14px;border-radius:10px;border:0;background:#2ee66b;color:#06281a;font-weight:700;cursor:pointer;min-height:42px}
-a{color:#7dffb0}footer{text-align:center;padding:24px;opacity:.9}
-#greeting{display:none;background:#123f2e;padding:6px 12px;border-radius:999px}
+:root{
+ --bg:#061a13;--panel:rgba(16,52,38,.72);--panel-solid:#0c2a20;--line:#1c5c41;--line-soft:rgba(46,230,107,.18);
+ --ink:#eafff3;--muted:rgba(234,255,243,.78);--accent:#2ee66b;--accent-ink:#052a18;--gold:#ffd23f;
+ --radius:18px;--shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(560px 380px at 12% -6%,rgba(46,230,107,.22),transparent 65%),
+  radial-gradient(520px 360px at 92% 4%,rgba(255,210,63,.13),transparent 65%),
+  radial-gradient(700px 520px at 50% 115%,rgba(20,140,90,.18),transparent 65%),
+  linear-gradient(180deg,#071f18,#05140e)}
+.ic{flex:none;vertical-align:-3px}
+header{padding:30px 16px 8px;max-width:900px;margin:auto}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-tile{width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:16px;color:var(--accent-ink);
+ background:linear-gradient(145deg,#5ff598,#17b85a);box-shadow:0 10px 26px rgba(46,230,107,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+h1{margin:0;font-size:clamp(28px,6vw,44px);letter-spacing:-.02em;line-height:1.08}
+h1 span{background:linear-gradient(92deg,#2ee66b,#a7f36d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:12px 0 0;font-size:16px}
+.honest{display:flex;gap:10px;align-items:flex-start;background:rgba(14,53,39,.8);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:14px}
+.honest .ic{color:var(--accent);margin-top:2px}
+#greeting{display:none;align-items:center;gap:7px;background:rgba(18,63,46,.9);border:1px solid var(--line);padding:6px 13px;border-radius:999px;font-size:14px;margin-bottom:14px}
+#greeting .ic{color:var(--accent)}
+main{max-width:900px;margin:auto;padding:12px 16px 44px}
+.panel{background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:var(--shadow);animation:rise .45s ease both}
+.panel:nth-of-type(2){animation-delay:.05s}.panel:nth-of-type(3){animation-delay:.1s}.panel:nth-of-type(4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{display:flex;align-items:center;gap:11px;margin:0 0 14px;font-size:20px;letter-spacing:-.01em}
+.hicon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:11px;color:var(--accent);
+ background:linear-gradient(145deg,rgba(46,230,107,.18),rgba(46,230,107,.05));border:1px solid var(--line-soft)}
+label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+label .ic{color:var(--accent)}
+input,select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(5,22,16,.85);color:#fff;font-size:16px;min-height:48px;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:rgba(234,255,243,.45)}
+input:hover,select:hover{border-color:#277a55}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,230,107,.28)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(5,22,16,.55);color:var(--ink);cursor:pointer;min-height:42px;font-size:14.5px;font-weight:600;transition:transform .12s,background .15s,border-color .15s}
+.chip:hover{border-color:#2f9e68;transform:translateY(-1px)}
+.chip:active{transform:translateY(0)}
+.chip .ic{color:var(--accent)}
+.chip.on{background:linear-gradient(145deg,#5ff598,#1fc463);color:var(--accent-ink);border-color:transparent;box-shadow:0 6px 18px rgba(46,230,107,.3)}
+.chip.on .ic{color:var(--accent-ink)}
+.net-tile{width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:7px;font-size:12px;font-weight:800;letter-spacing:.02em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+.card{position:relative;background:linear-gradient(170deg,rgba(20,64,46,.9),rgba(9,34,25,.92));border:1px solid var(--line-soft);border-radius:16px;padding:16px;overflow:hidden;transition:transform .16s,border-color .16s,box-shadow .16s;animation:rise .35s ease both}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--net,#2ee66b)}
+.card:hover{transform:translateY(-3px);border-color:rgba(46,230,107,.45);box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.card-head{display:flex;align-items:center;gap:9px}
+.net{display:inline-block;padding:3px 11px;border-radius:999px;font-weight:800;font-size:13px}
+.size{font-size:32px;font-weight:800;margin:10px 0 0;letter-spacing:-.02em;line-height:1.1}
+.price{font-size:20px;color:var(--accent);font-weight:700}
+.meta{color:var(--muted);font-size:14px}
+.meta-row{display:flex;align-items:center;gap:7px;margin-top:5px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.meta-row .ic{color:var(--accent)}
+.meta-row a{display:inline-flex;align-items:center;gap:4px}
+.badge{position:absolute;top:13px;right:13px;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(145deg,#ffe066,#ffc61a);color:#241a00;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;box-shadow:0 6px 16px rgba(255,210,63,.3)}
+.card-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+button.act{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:11px;border:0;background:linear-gradient(145deg,#5ff598,#1fc463);color:var(--accent-ink);font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px;transition:transform .12s,box-shadow .15s,filter .15s}
+button.act:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(46,230,107,.32);filter:brightness(1.05)}
+button.act:active{transform:translateY(0)}
+button.act.ghost{background:rgba(46,230,107,.1);color:var(--ink);border:1px solid var(--line)}
+button.act.ghost:hover{border-color:#2f9e68;box-shadow:none}
+button.act.copied{background:linear-gradient(145deg,#ffe066,#ffc61a);color:#241a00}
+a{color:#7dffb0;text-decoration-color:rgba(125,255,176,.4);text-underline-offset:3px}
+a:hover{text-decoration-color:#7dffb0}
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:26px 16px;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted)}
+.empty .ic{color:var(--accent);opacity:.85}
+.empty p{margin:0}
+.bot-cta{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:12px;background:linear-gradient(145deg,#5ff598,#1fc463);color:var(--accent-ink);font-weight:800;text-decoration:none;min-height:48px;transition:transform .12s,box-shadow .15s}
+.bot-cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(46,230,107,.35)}
+footer{text-align:center;padding:10px 16px 34px}
+footer a{display:inline-flex;align-items:center;gap:7px;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(9,34,25,.7)}
+footer a:hover{border-color:#2f9e68}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:8px}
+@media(max-width:400px){.panel{padding:15px}.brand-tile{width:48px;height:48px;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ .card:hover,.chip:hover,button.act:hover,.bot-cta:hover{transform:none}
+}
 </style></head><body>
 <header>
 <div id="greeting"></div>
-<h1>Data<span>Check</span> Naija 📶</h1>
+<div class="brand">
+ <div class="brand-tile" data-icon="signalCheck" data-size="30"></div>
+ <h1>Data<span>Check</span> Naija</h1>
+</div>
 <p class="sub">MTN · Airtel · Glo · T2 bundle prices compared by ₦ per GB.</p>
-<p class="honest">Prices verified 15 Dec 2026 from official pages (T2: NCC tariff filing) — networks change prices, confirm on <b>*312#</b> before buying. ₦/GB uses main/anytime data only; night/YouTube bonuses shown as notes.</p>
+<p class="honest"><span data-icon="shieldCheck" data-size="19"></span><span>Prices verified 15 Dec 2026 from official pages (T2: NCC tariff filing) — networks change prices, confirm on <b>*312#</b> before buying. ₦/GB uses main/anytime data only; night/YouTube bonuses shown as notes.</span></p>
 </header>
 <main>
-<section class="panel"><h2>💰 I have ₦…</h2>
-<div class="grid"><div><label>Budget (₦)</label><input id="budget" type="number" inputmode="numeric" value="2000" min="50" step="50"></div>
-<div><label>Network</label><select id="budgetNet"><option>All</option><option>MTN</option><option>Airtel</option><option>Glo</option><option>T2</option></select></div></div>
-<div id="budgetOut" style="margin-top:12px"></div></section>
+<section class="panel"><h2><span class="hicon" data-icon="wallet" data-size="21"></span>I have ₦…</h2>
+<div class="grid"><div><label for="budget"><span data-icon="tag" data-size="15"></span>Budget (₦)</label><input id="budget" type="number" inputmode="numeric" value="2000" min="50" step="50"></div>
+<div><label for="budgetNet"><span data-icon="signal" data-size="15"></span>Network</label><select id="budgetNet"><option>All</option><option>MTN</option><option>Airtel</option><option>Glo</option><option>T2</option></select></div></div>
+<div id="budgetOut" style="margin-top:14px"></div></section>
 
-<section class="panel"><h2>🎯 I need … GB for … days</h2>
-<div class="grid"><div><label>Data needed (GB)</label><input id="needGB" type="number" value="5" min="0.1" step="0.5"></div>
-<div><label>For how many days</label><input id="needDays" type="number" value="30" min="1" step="1"></div></div>
-<div id="needOut" style="margin-top:12px"></div></section>
+<section class="panel"><h2><span class="hicon" data-icon="target" data-size="21"></span>I need … GB for … days</h2>
+<div class="grid"><div><label for="needGB"><span data-icon="database" data-size="15"></span>Data needed (GB)</label><input id="needGB" type="number" value="5" min="0.1" step="0.5"></div>
+<div><label for="needDays"><span data-icon="calendar" data-size="15"></span>For how many days</label><input id="needDays" type="number" value="30" min="1" step="1"></div></div>
+<div id="needOut" style="margin-top:14px"></div></section>
 
-<section class="panel"><h2>📋 Compare all bundles</h2>
-<div class="chips" id="netChips"></div>
-<div class="chips" id="catChips"></div>
-<div class="grid"><div><label>Sort by</label><select id="sort"><option value="value">Best value (₦/GB)</option><option value="price">Cheapest first</option><option value="size">Most data first</option></select></div>
-<div><label>Max price (₦, blank = any)</label><input id="maxPrice" type="number" placeholder="Any"></div></div>
-<p id="count" class="meta"></p>
+<section class="panel"><h2><span class="hicon" data-icon="layers" data-size="21"></span>Compare all bundles</h2>
+<div class="chips" id="netChips" role="group" aria-label="Filter by network"></div>
+<div class="chips" id="catChips" role="group" aria-label="Filter by validity"></div>
+<div class="grid"><div><label for="sort"><span data-icon="sort" data-size="15"></span>Sort by</label><select id="sort"><option value="value">Best value (₦/GB)</option><option value="price">Cheapest first</option><option value="size">Most data first</option></select></div>
+<div><label for="maxPrice"><span data-icon="tag" data-size="15"></span>Max price (₦, blank = any)</label><input id="maxPrice" type="number" placeholder="Any"></div></div>
+<p id="count" class="meta" style="margin:12px 0"></p>
 <div class="cards" id="cards"></div></section>
 
-<section class="panel"><h2>🔔 Price alerts</h2>
-<p class="meta">In Telegram, the bot offers a Price Alert Pass (25⭐/30 days): pick your network + budget and get messaged when a better bundle appears in our verified data updates. Updates are manual — we re-verify against official pages, we don't scrape live prices.</p>
-<p><a href="https://t.me/DataCheckNaijaBot">Open the bot in Telegram →</a> <span class="meta">(link works once the bot is created)</span></p></section>
+<section class="panel"><h2><span class="hicon" data-icon="bell" data-size="21"></span>Price alerts</h2>
+<p class="meta">In Telegram, the bot offers a Price Alert Pass (25 <span data-icon="star" data-size="14"></span> Stars / 30 days): pick your network + budget and get messaged when a better bundle appears in our verified data updates. Updates are manual — we re-verify against official pages, we don't scrape live prices.</p>
+<p><a class="bot-cta" href="https://t.me/DataCheckNaijaBot"><span data-icon="telegram" data-size="19"></span>Open the bot in Telegram<span data-icon="arrowRight" data-size="17"></span></a></p></section>
 </main>
-<footer id="hubFooter"><a href="https://iambangees.github.io/bangees-hub/">More projects by Bangees →</a></footer>
+<footer id="hubFooter"><a href="https://iambangees.github.io/bangees-hub/"><span data-icon="sparkles" data-size="16"></span>More projects by Bangees<span data-icon="arrowRight" data-size="15"></span></a></footer>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="data.js"></script><script src="helpers.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="helpers.js"></script><script src="icons.js"></script><script src="app.js"></script>
 </body></html>
