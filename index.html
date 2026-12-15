@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataCheck Naija — compare data bundle prices</title>
+<meta name="description" content="Compare MTN, Airtel, Glo and T2 data bundle prices in Nigeria by ₦ per GB. Verified from official pages.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#071f18;color:#eafff3}
+header{padding:22px 16px 10px;max-width:880px;margin:auto}
+h1{margin:0;font-size:clamp(28px,6vw,44px)}h1 span{color:#2ee66b}
+.sub{opacity:.85;margin:6px 0}.honest{background:#0e3527;border:1px solid #1d6b4a;border-radius:12px;padding:10px 12px;font-size:14px}
+main{max-width:880px;margin:auto;padding:12px 16px 40px}
+.panel{background:#0c2a20;border:1px solid #175c40;border-radius:16px;padding:14px;margin:12px 0}
+label{font-size:13px;opacity:.85;display:block;margin-bottom:4px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1d6b4a;background:#071f18;color:#fff;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{padding:9px 14px;border-radius:999px;border:1px solid #1d6b4a;background:transparent;color:#eafff3;cursor:pointer;min-height:40px}
+.chip.on{background:#2ee66b;color:#06281a;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:#0c2a20;border:1px solid #175c40;border-radius:16px;padding:14px;position:relative}
+.net{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:13px}
+.size{font-size:30px;font-weight:800;margin:8px 0 0}.price{font-size:20px;color:#2ee66b;font-weight:700}
+.meta{opacity:.85;font-size:14px}.badge{position:absolute;top:12px;right:12px;background:#ffd23f;color:#111;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:800}
+button.act{margin-top:10px;padding:10px 14px;border-radius:10px;border:0;background:#2ee66b;color:#06281a;font-weight:700;cursor:pointer;min-height:42px}
+a{color:#7dffb0}footer{text-align:center;padding:24px;opacity:.9}
+#greeting{display:none;background:#123f2e;padding:6px 12px;border-radius:999px}
+</style></head><body>
+<header>
+<div id="greeting"></div>
+<h1>Data<span>Check</span> Naija 📶</h1>
+<p class="sub">MTN · Airtel · Glo · T2 bundle prices compared by ₦ per GB.</p>
+<p class="honest">Prices verified 15 Dec 2026 from official pages (T2: NCC tariff filing) — networks change prices, confirm on <b>*312#</b> before buying. ₦/GB uses main/anytime data only; night/YouTube bonuses shown as notes.</p>
+</header>
+<main>
+<section class="panel"><h2>💰 I have ₦…</h2>
+<div class="grid"><div><label>Budget (₦)</label><input id="budget" type="number" inputmode="numeric" value="2000" min="50" step="50"></div>
+<div><label>Network</label><select id="budgetNet"><option>All</option><option>MTN</option><option>Airtel</option><option>Glo</option><option>T2</option></select></div></div>
+<div id="budgetOut" style="margin-top:12px"></div></section>
+
+<section class="panel"><h2>🎯 I need … GB for … days</h2>
+<div class="grid"><div><label>Data needed (GB)</label><input id="needGB" type="number" value="5" min="0.1" step="0.5"></div>
+<div><label>For how many days</label><input id="needDays" type="number" value="30" min="1" step="1"></div></div>
+<div id="needOut" style="margin-top:12px"></div></section>
+
+<section class="panel"><h2>📋 Compare all bundles</h2>
+<div class="chips" id="netChips"></div>
+<div class="chips" id="catChips"></div>
+<div class="grid"><div><label>Sort by</label><select id="sort"><option value="value">Best value (₦/GB)</option><option value="price">Cheapest first</option><option value="size">Most data first</option></select></div>
+<div><label>Max price (₦, blank = any)</label><input id="maxPrice" type="number" placeholder="Any"></div></div>
+<p id="count" class="meta"></p>
+<div class="cards" id="cards"></div></section>
+
+<section class="panel"><h2>🔔 Price alerts</h2>
+<p class="meta">In Telegram, the bot offers a Price Alert Pass (25⭐/30 days): pick your network + budget and get messaged when a better bundle appears in our verified data updates. Updates are manual — we re-verify against official pages, we don't scrape live prices.</p>
+<p><a href="https://t.me/DataCheckNaijaBot">Open the bot in Telegram →</a> <span class="meta">(link works once the bot is created)</span></p></section>
+</main>
+<footer id="hubFooter"><a href="https://iambangees.github.io/bangees-hub/">More projects by Bangees →</a></footer>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="data.js"></script><script src="helpers.js"></script><script src="app.js"></script>
+</body></html>
